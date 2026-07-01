@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id              String        @id @default(cuid())
+  name            String        @unique
+  durationMinutes Int
+  active          Boolean       @default(true)
+  order           Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  appointments    Appointment[]
+}
+
+// Franja horaria recurrente por día de semana (0 = domingo ... 6 = sábado)
+model WeeklyAvailability {
+  id        String   @id @default(cuid())
+  weekday   Int
+  startTime String // "HH:mm"
+  endTime   String // "HH:mm"
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([weekday])
+}
+
+// Feriados o bloqueos puntuales. startTime/endTime nulos = día completo bloqueado.
+model BlockedDate {
+  id        String    @id @default(cuid())
+  date      DateTime  @db.Date
+  startTime String?
+  endTime   String?
+  reason    String?
+  createdAt DateTime  @default(now())
+
+  @@index([date])
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model Appointment {
+  id            String            @id @default(cuid())
+  patientName   String
+  patientPhone  String
+  patientEmail  String
+  serviceId     String
+  service       Service           @relation(fields: [serviceId], references: [id])
+  startAt       DateTime          @db.Timestamptz(3)
+  endAt         DateTime          @db.Timestamptz(3)
+  status        AppointmentStatus @default(PENDING)
+  notes         String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([startAt])
+  @@index([status])
+}
