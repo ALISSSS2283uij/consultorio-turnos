@@ -105,7 +105,7 @@ export default async function AdminHorariosPage() {
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold">Feriados y bloqueos</h2>
+        <h2 className="text-xl font-semibold">Festivos y bloqueos</h2>
 
         <Card>
           <CardHeader>
@@ -119,7 +119,7 @@ export default async function AdminHorariosPage() {
               </div>
               <div className="flex-1 space-y-2">
                 <Label htmlFor="reason">Motivo (opcional)</Label>
-                <Input id="reason" name="reason" placeholder="Ej: Feriado nacional" />
+                <Input id="reason" name="reason" placeholder="Ej: Festivo nacional" />
               </div>
               <Button type="submit">Bloquear</Button>
             </form>

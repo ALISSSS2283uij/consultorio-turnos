@@ -33,7 +33,7 @@ export default async function AdminTurnosPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Turnos</h1>
+      <h1 className="text-2xl font-semibold">Citas</h1>
       <div className="rounded-md border">
         <Table>
           <TableHeader>
@@ -50,7 +50,7 @@ export default async function AdminTurnosPage() {
             {appointments.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="text-center text-muted-foreground">
-                  Todavía no hay turnos registrados.
+                  Todavía no hay citas registradas.
                 </TableCell>
               </TableRow>
             )}

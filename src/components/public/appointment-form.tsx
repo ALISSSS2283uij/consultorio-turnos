@@ -37,9 +37,9 @@ type Service = {
 type Slot = { startAt: string; endAt: string };
 
 const patientSchema = z.object({
-  patientName: z.string().trim().min(2, "Ingresá tu nombre completo"),
-  patientPhone: z.string().trim().min(6, "Ingresá un teléfono válido"),
-  patientEmail: z.string().trim().email("Ingresá un email válido"),
+  patientName: z.string().trim().min(2, "Introduce tu nombre completo"),
+  patientPhone: z.string().trim().min(6, "Introduce un teléfono válido"),
+  patientEmail: z.string().trim().email("Introduce un email válido"),
   notes: z.string().trim().max(500).optional(),
 });
 
@@ -118,7 +118,7 @@ export function AppointmentForm({ services }: { services: Service[] }) {
 
       if (res.status === 409) {
         setSubmitError(
-          "Justo se ocupó ese horario. Elegí otro de la lista actualizada."
+          "Ese horario se acaba de ocupar. Elige otro de la lista actualizada."
         );
         setSelectedSlot(null);
         if (date) await loadSlots(selectedService.id, date);
@@ -126,7 +126,7 @@ export function AppointmentForm({ services }: { services: Service[] }) {
       }
 
       if (!res.ok) {
-        setSubmitError("No pudimos registrar el turno. Probá de nuevo en unos minutos.");
+        setSubmitError("No hemos podido registrar la cita. Inténtalo de nuevo en unos minutos.");
         return;
       }
 
@@ -135,11 +135,11 @@ export function AppointmentForm({ services }: { services: Service[] }) {
         when: formatInTimeZone(
           new Date(selectedSlot.startAt),
           CLINIC_TIMEZONE,
-          "EEEE dd/MM/yyyy 'a las' HH:mm 'hs'"
+          "EEEE dd/MM/yyyy 'a las' HH:mm"
         ),
       });
     } catch {
-      setSubmitError("No pudimos registrar el turno. Revisá tu conexión e intentá de nuevo.");
+      setSubmitError("No hemos podido registrar la cita. Revisa tu conexión e inténtalo de nuevo.");
     } finally {
       setSubmitting(false);
     }
@@ -149,8 +149,8 @@ export function AppointmentForm({ services }: { services: Service[] }) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>¡Turno confirmado!</CardTitle>
-          <CardDescription>Te enviamos un email con los detalles.</CardDescription>
+          <CardTitle>¡Cita confirmada!</CardTitle>
+          <CardDescription>Te hemos enviado un email con los detalles.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-1 text-sm">
           <p>
@@ -167,15 +167,15 @@ export function AppointmentForm({ services }: { services: Service[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Sacar turno</CardTitle>
-        <CardDescription>Elegí el servicio, la fecha y un horario disponible.</CardDescription>
+        <CardTitle>Pedir cita</CardTitle>
+        <CardDescription>Elige el servicio, la fecha y un horario disponible.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-2">
           <Label htmlFor="service">Servicio</Label>
           <Select value={serviceId} onValueChange={handleServiceChange}>
             <SelectTrigger id="service" className="w-full">
-              <SelectValue placeholder="Elegí un servicio" />
+              <SelectValue placeholder="Elige un servicio" />
             </SelectTrigger>
             <SelectContent>
               {services.map((service) => (
@@ -205,7 +205,7 @@ export function AppointmentForm({ services }: { services: Service[] }) {
             <Label>Horario disponible</Label>
             {loadingSlots && <p className="text-sm text-muted-foreground">Buscando horarios...</p>}
             {!loadingSlots && slots?.length === 0 && (
-              <p className="text-sm text-muted-foreground">No hay horarios libres ese día. Probá otra fecha.</p>
+              <p className="text-sm text-muted-foreground">No hay horarios libres ese día. Prueba otra fecha.</p>
             )}
             {!loadingSlots && slots && slots.length > 0 && (
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -258,13 +258,13 @@ export function AppointmentForm({ services }: { services: Service[] }) {
             {submitError && <p className="text-sm text-destructive">{submitError}</p>}
 
             <Button type="submit" disabled={submitting} className="w-full">
-              {submitting ? "Confirmando..." : "Confirmar turno"}
+              {submitting ? "Confirmando..." : "Confirmar cita"}
             </Button>
           </form>
         )}
       </CardContent>
       <CardFooter className="text-xs text-muted-foreground">
-        Los horarios se muestran en hora de Argentina.
+        Los horarios se muestran en hora de España.
       </CardFooter>
     </Card>
   );

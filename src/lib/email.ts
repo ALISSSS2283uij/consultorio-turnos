@@ -1,11 +1,12 @@
 import { Resend } from "resend";
+import { CLINIC_TIMEZONE } from "@/lib/date-utils";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-const dateFormatter = new Intl.DateTimeFormat("es-AR", {
+const dateFormatter = new Intl.DateTimeFormat("es-ES", {
   dateStyle: "full",
   timeStyle: "short",
-  timeZone: "America/Argentina/Buenos_Aires",
+  timeZone: CLINIC_TIMEZONE,
 });
 
 type AppointmentForEmail = {
@@ -24,19 +25,19 @@ export async function sendAppointmentConfirmation(appointment: AppointmentForEma
   const formattedDate = dateFormatter.format(appointment.startAt);
 
   await resend.emails.send({
-    from: process.env.RESEND_FROM_EMAIL ?? "Consultorio Odontológico <turnos@resend.dev>",
+    from: process.env.RESEND_FROM_EMAIL ?? "Consultorio Odontológico <citas@resend.dev>",
     to: appointment.patientEmail,
-    subject: "Confirmación de tu turno",
+    subject: "Confirmación de tu cita",
     html: `
       <div style="font-family: sans-serif; max-width: 480px;">
-        <h2>¡Turno confirmado!</h2>
+        <h2>¡Cita confirmada!</h2>
         <p>Hola ${appointment.patientName},</p>
-        <p>Tu turno fue registrado con los siguientes datos:</p>
+        <p>Tu cita ha quedado registrada con los siguientes datos:</p>
         <ul>
           <li><strong>Servicio:</strong> ${appointment.service.name}</li>
           <li><strong>Fecha y hora:</strong> ${formattedDate}</li>
         </ul>
-        <p>Si necesitás cancelar o reprogramar, contactanos respondiendo este email.</p>
+        <p>Si necesitas cancelar o cambiar la cita, contacta con nosotros respondiendo a este email.</p>
       </div>
     `,
   });

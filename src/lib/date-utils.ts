@@ -1,9 +1,10 @@
 import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
 
-// Argentina no observa horario de verano desde 2009 (offset fijo UTC-3),
-// así que un offset fijo es correcto y evita depender de la zona horaria
-// del servidor donde corre la app (por ejemplo, Vercel corre en UTC).
-export const CLINIC_TIMEZONE = "America/Argentina/Buenos_Aires";
+// Zona horaria del consultorio (España). A diferencia de Argentina, España sí
+// tiene cambio de horario de verano/invierno; date-fns-tz lo resuelve
+// automáticamente a partir de esta zona horaria, y evita depender de la zona
+// horaria del servidor donde corre la app (por ejemplo, Vercel corre en UTC).
+export const CLINIC_TIMEZONE = "Europe/Madrid";
 
 /** Día de semana (0=domingo..6=sábado) de un "YYYY-MM-DD" en la zona horaria del consultorio. */
 export function weekdayInClinicTimezone(dateStr: string): number {
