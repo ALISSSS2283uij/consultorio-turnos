@@ -175,7 +175,12 @@ export function AppointmentForm({ services }: { services: Service[] }) {
           <Label htmlFor="service">Servicio</Label>
           <Select value={serviceId} onValueChange={handleServiceChange}>
             <SelectTrigger id="service" className="w-full">
-              <SelectValue placeholder="Elige un servicio" />
+              <SelectValue placeholder="Elige un servicio">
+                {(value: string | null) => {
+                  const service = services.find((s) => s.id === value);
+                  return service ? `${service.name} (${service.durationMinutes} min)` : "Elige un servicio";
+                }}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               {services.map((service) => (

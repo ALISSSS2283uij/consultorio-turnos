@@ -52,7 +52,9 @@ export default async function AdminHorariosPage() {
                 <Label htmlFor="weekday">Día</Label>
                 <Select name="weekday" defaultValue="1">
                   <SelectTrigger id="weekday" className="w-40">
-                    <SelectValue />
+                    <SelectValue>
+                      {(value: string | null) => WEEKDAY_LABELS[Number(value)] ?? "Elige un día"}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     {WEEKDAY_LABELS.map((label, index) => (
