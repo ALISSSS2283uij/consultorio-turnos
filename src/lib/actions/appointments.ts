@@ -19,3 +19,11 @@ export async function cancelAppointment(id: string) {
   await prisma.appointment.update({ where: { id }, data: { status: "CANCELLED" } });
   revalidatePath("/admin");
 }
+
+export async function deleteAppointment(id: string) {
+  const session = await requireAdmin();
+  if (!session) throw new Error("No autorizado");
+
+  await prisma.appointment.delete({ where: { id } });
+  revalidatePath("/admin");
+}

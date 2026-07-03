@@ -1,7 +1,7 @@
 import { formatInTimeZone } from "date-fns-tz";
 import { CLINIC_TIMEZONE } from "@/lib/date-utils";
 import { prisma } from "@/lib/prisma";
-import { confirmAppointment, cancelAppointment } from "@/lib/actions/appointments";
+import { confirmAppointment, cancelAppointment, deleteAppointment } from "@/lib/actions/appointments";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -75,22 +75,29 @@ export default async function AdminTurnosPage() {
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right">
-                  {appointment.status !== "CANCELLED" && (
-                    <div className="flex justify-end gap-2">
-                      {appointment.status === "PENDING" && (
-                        <form action={confirmAppointment.bind(null, appointment.id)}>
-                          <Button type="submit" size="sm" variant="outline">
-                            Confirmar
-                          </Button>
-                        </form>
-                      )}
+                  <div className="flex justify-end gap-2">
+                    {appointment.status === "PENDING" && (
+                      <form action={confirmAppointment.bind(null, appointment.id)}>
+                        <Button type="submit" size="sm" variant="outline">
+                          Confirmar
+                        </Button>
+                      </form>
+                    )}
+                    {appointment.status !== "CANCELLED" && (
                       <form action={cancelAppointment.bind(null, appointment.id)}>
                         <Button type="submit" size="sm" variant="destructive">
                           Cancelar
                         </Button>
                       </form>
-                    </div>
-                  )}
+                    )}
+                    {appointment.status === "CANCELLED" && (
+                      <form action={deleteAppointment.bind(null, appointment.id)}>
+                        <Button type="submit" size="sm" variant="destructive">
+                          Eliminar
+                        </Button>
+                      </form>
+                    )}
+                  </div>
                 </TableCell>
               </TableRow>
             ))}

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { formatInTimeZone } from "date-fns-tz";
+import { es } from "date-fns/locale";
 import { z } from "zod";
 
 import { CLINIC_TIMEZONE } from "@/lib/date-utils";
@@ -135,7 +136,8 @@ export function AppointmentForm({ services }: { services: Service[] }) {
         when: formatInTimeZone(
           new Date(selectedSlot.startAt),
           CLINIC_TIMEZONE,
-          "EEEE dd/MM/yyyy 'a las' HH:mm"
+          "EEEE dd/MM/yyyy 'a las' HH:mm",
+          { locale: es }
         ),
       });
     } catch {
