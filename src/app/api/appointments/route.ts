@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { createAppointmentSchema } from "@/lib/validations/appointment";
 import { getAvailableSlots, isSlotConflictError } from "@/lib/availability";
 import { dateStrInClinicTimezone } from "@/lib/date-utils";
@@ -47,9 +47,11 @@ export async function POST(request: NextRequest) {
       include: { service: true },
     });
 
-    sendAppointmentConfirmation(appointment).catch((error) => {
-      console.error("No se pudo enviar el email de confirmación:", error);
-    });
+    after(() =>
+      sendAppointmentConfirmation(appointment).catch((error) => {
+        console.error("No se pudo enviar el email de confirmación:", error);
+      })
+    );
 
     return NextResponse.json({ appointment }, { status: 201 });
   } catch (error) {
