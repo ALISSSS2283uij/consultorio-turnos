@@ -5,17 +5,11 @@ import {
   deleteBlockedDate,
   deleteWeeklySlot,
 } from "@/lib/actions/availability";
+import { WeekdaySelect } from "@/components/admin/weekday-select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 const WEEKDAY_LABELS = [
   "Domingo",
@@ -50,20 +44,7 @@ export default async function AdminHorariosPage() {
             <form action={createWeeklySlot} className="flex flex-wrap items-end gap-3">
               <div className="space-y-2">
                 <Label htmlFor="weekday">Día</Label>
-                <Select name="weekday" defaultValue="1">
-                  <SelectTrigger id="weekday" className="w-40">
-                    <SelectValue>
-                      {(value: string | null) => WEEKDAY_LABELS[Number(value)] ?? "Elige un día"}
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    {WEEKDAY_LABELS.map((label, index) => (
-                      <SelectItem key={index} value={String(index)}>
-                        {label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <WeekdaySelect name="weekday" defaultValue="1" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="startTime">Desde</Label>
